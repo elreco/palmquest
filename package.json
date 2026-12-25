@@ -1,0 +1,55 @@
+{
+  "name": "palmquest",
+  "type": "module",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Real-life side quests for couples. A bilingual, self-hostable PWA.",
+  "license": "AGPL-3.0-only",
+  "repository": "github:elreco/palmquest",
+  "engines": {
+    "node": ">=22.16"
+  },
+  "scripts": {
+    "dev": "tsx --env-file-if-exists=.env server/dev.ts",
+    "build": "tsc --noEmit && vite build && node scripts/build.mjs",
+    "start": "tsx --env-file-if-exists=.env server/node.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "check": "tsc --noEmit",
+    "format": "prettier --write web server tests scripts index.html",
+    "pages": "tsx scripts/pages.mjs",
+    "art": "node scripts/icons.mjs && node scripts/art.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@block65/webcrypto-web-push": "2.0.0",
+    "@electric-sql/pglite": "0.6.3",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource/anton": "6.0.0",
+    "@fontsource/yellowtail": "6.0.0",
+    "@hono/node-server": "2.2.0",
+    "buffer": "6.0.3",
+    "hono": "5.0.5",
+    "jpeg-js": "0.4.4",
+    "leaflet": "1.9.4",
+    "lucide-react": "1.96.0",
+    "postgres": "3.4.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "stripe": "23.4.0",
+    "tsx": "4.23.16",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "latest",
+    "@types/leaflet": "1.9.23",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "fontkit": "2.0.4",
+    "prettier": "3.10.3",
+    "sharp": "0.35.6",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

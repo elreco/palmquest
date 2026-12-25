@@ -1,0 +1,14 @@
+name: Expire temporary media
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  cleanup:
+    if: github.repository == 'elreco/palmquest'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Process expired records on the hosted instance
+        run: curl --fail --show-error --silent --retry 2 --max-time 25 -X POST https://palmquest.alexandrelecorre-pro.chatgpt.site/api/cleanup

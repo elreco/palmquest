@@ -1,0 +1,8 @@
+# PalmQuest
+
+> PalmQuest is an independent, open-source app for couples to exchange private real-life side quests. The sunset artwork and mission format draw inspiration from GTA 6 (GTA VI). Rockstar Games and Take-Two Interactive are unaffiliated.
+
+- [Web app](https://palmquest.alexandrelecorre-pro.chatgpt.site/) Install on a phone or play the local demo with no account.
+- [Mission guide](https://elreco.github.io/palmquest/) Build a checklist, choose a map destination and promise a reward. Each task supports self-completion, partner approval or a temporary photo for approval. There is no live location sharing.
+- [Guide en français](https://elreco.github.io/palmquest/fr/) Chaque partenaire choisit sa langue. L’anglais est la langue initiale.
+- [Source code](https://github.com/elreco/palmquest) AGPL-3.0-only. Self-hosting includes all templates, themes and the private album.
