@@ -4,7 +4,12 @@ self.addEventListener("install", (event) =>
   event.waitUntil(
     (async () => {
       const cache = await caches.open(version);
-      await cache.addAll(shell);
+      // Install the canonical root. A redirected response cannot serve a navigation with manual redirect mode.
+      await cache.addAll(
+        shell.map(
+          (path) => new Request(path, { redirect: "error", cache: "reload" }),
+        ),
+      );
       await self.skipWaiting();
     })(),
   ),
@@ -23,8 +28,18 @@ self.addEventListener("fetch", (event) => {
   const req = event.request,
     u = new URL(req.url);
   if (req.method !== "GET" || u.origin !== location.origin) return;
-  const path = u.pathname === "/" ? "/index.html" : u.pathname;
+  const path = u.pathname;
   if (!shell.includes(path)) return;
+  if (req.mode === "navigate") {
+    // Always give deep links and post-login redirects a fresh document when online.
+    event.respondWith(
+      fetch(req).catch(async () => {
+        const cached = await (await caches.open(version)).match("/");
+        return cached && !cached.redirected ? cached : Response.error();
+      }),
+    );
+    return;
+  }
   event.respondWith(
     caches.open(version).then(async (c) => (await c.match(path)) || fetch(req)),
   );

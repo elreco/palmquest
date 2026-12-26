@@ -44,7 +44,7 @@ const sw = source
           (f) =>
             !f.endsWith(".jpg") && !f.endsWith(".txt") && !f.endsWith(".xml"),
         )
-        .map((f) => "/" + f),
+        .map((f) => (f === "index.html" ? "/" : "/" + f)),
     ),
   );
 if (sw.includes("__ASSET_LIST__")) throw Error("Missing asset list");
